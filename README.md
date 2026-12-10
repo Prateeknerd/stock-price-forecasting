@@ -1,19 +1,30 @@
 # Time Series Analysis and Stock Price Forecasting
 
-Can forecasting models beat a zero-return prediction on unseen daily stock returns? This project will measure the answer separately for two US stocks and three horizons. The initial repository contains the research design, reproducible environment, and offline checks. Forecasts and performance estimates start in later phases.
+Can forecasting models beat a zero-return prediction on unseen daily stock returns? This project will measure the answer separately for two US stocks and three horizons. The local pipeline now ingests and validates historical data. Forecasts and performance estimates start in later phases.
 
 ## Research design
 
 | Decision | Initial choice |
 | --- | --- |
 | Market | AAPL and MSFT in USD. SPY supplies a market reference. |
-| History | Daily US exchange sessions in calendar years 2016–2025, subject to data audit. |
+| History | Daily US exchange sessions in 2016–2025. Verified 2,514 records per symbol. |
 | Forecast | Direct cumulative adjusted log return over 1, 5, or 20 sessions, issued after the origin session's bars are available. |
 | First research milestone | Compare zero return, historical mean return and Ridge on identical origins, per stock and horizon. |
 | Main comparison | Absolute error in return units. Expanding annual validation folds in 2022–2024 and a sealed 2025 test. |
-| Provider | Proposed Alpaca historical SIP bars. Local private storage with versioned snapshot manifests. |
+| Provider | Alpaca historical SIP bars. Local private storage with versioned snapshot manifests. |
 
 The two stocks share sector exposure and were selected retrospectively. SPY tracks the S&P 500 and has its own fees and distributions. Evidence from these assets will support conclusions about this sample.
+
+## Historical data and audit
+
+The first Phase 2 command checks four short Alpaca SIP windows, including a split, an ex-dividend date and Thanksgiving week. Its private output is a validated Parquet sample and a manifest. See the [sample audit guide](docs/sample-audit.md) for authentication, reproduction commands, schema and DuckDB queries.
+
+```sh
+uv run --locked --env-file .env.local python -m marketdata.sample
+uv run --locked --env-file .env.local python -m marketdata.ingest
+```
+
+The full snapshot contains 7,542 paired raw and adjusted daily bars with complete calendar coverage. The audit flags two SPY dividend discrepancies that affect benchmark-return interpretation. Read the [dataset audit and reproduction guide](docs/ingestion.md) before using SPY adjusted returns.
 
 ## Planned architecture
 
@@ -56,8 +67,9 @@ If uv is already on PATH, use `uv` directly. Dependency changes belong in `pypro
 | `docs/data-sources.md` | Access requirements, rights and Phase 2 audit plan |
 | `docs/research-protocol.md` | Mathematical targets, leakage controls, scoring and freeze policy |
 | `docs/roadmap.md` | Phase status, verified environment and next milestones |
-| `tests/test_foundation.py` | Research configuration, exchange calendar and storage checks |
+| `marketdata/` | Read-only provider client, sample checks, historical ingestion, private snapshots and SQL queries |
+| `tests/` | Offline configuration, calendar, provider, validation, storage and replay tests |
 | `pyproject.toml`, `uv.lock`, `.python-version` | Dependency declaration, resolved versions and interpreter pin |
 | `.github/workflows/checks.yml` | Offline checks on pushes and pull requests |
 
-Local checks are recorded in the [roadmap](docs/roadmap.md). Hosted CI awaits the first approved push. Training, API, Docker and dashboard usage will be documented when those components run. Project results, charts, screenshots and artifacts require a review of applicable data rights before external publication.
+Local checks are recorded in the [roadmap](docs/roadmap.md). The first hosted CI run stopped during interpreter setup on Ubuntu 26.04. The updated workflow uses Ubuntu 24.04, which provides the pinned interpreter. Hosted verification of this change awaits publication. Training, API, Docker and dashboard usage will be documented when those components run. Project results, charts, screenshots and artifacts require a review of applicable data rights before external publication.

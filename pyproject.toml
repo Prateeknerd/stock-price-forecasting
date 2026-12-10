@@ -12,6 +12,7 @@ dev = ["pytest", "ruff"]
 package = false
 
 [tool.pytest.ini_options]
+pythonpath = ["."]
 testpaths = ["tests"]
 addopts = "-ra --strict-config --strict-markers"
 

@@ -21,4 +21,4 @@ Alpaca's terms describe personal non-commercial use, advance notice for certain 
 4. Paginate through completion. Save source, sanitized request parameters, UTC retrieval timestamp, covered sessions, adjustment policy, calendar/package version, row counts and SHA-256 content hashes. Keep immutable originals in ignored storage. Identical inputs and content reuse the snapshot. Corrections produce a new version with a recorded difference.
 5. Audit split and dividend dates against documented action records and changes in adjustment factors. A later snapshot can revise the entire adjusted series. Hold out 2025 from exploratory plots, model selection and manual error inspection. Mechanical ingestion checks may cover the entire snapshot.
 
-All ten years remain a requested interval. Feed access, completeness and the precise publication time of historical daily bars require measurement or provider confirmation.
+The [Phase 2 audit](ingestion.md) verifies entitlement and calendar coverage for all three symbols over this interval. Historical publication times remain unknown and the audit identifies two discrepancies in benchmark dividend coverage.

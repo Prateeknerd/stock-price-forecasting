@@ -24,3 +24,8 @@ validation_refit = "annually_expanding"
 test_refit = "once_before_first_test_origin"
 primary_metric = "return_mae"
 seed = 42
+
+# Independent distribution dates for follow-up checks on the benchmark.
+# Provenance and interpretation are documented in docs/ingestion.md.
+[audit.reference_dividend_dates]
+SPY = [2016-03-18, 2018-06-15]

@@ -10,7 +10,7 @@ Git 2.53.0.windows.1 and the Docker 29.10.1 CLI are available. The NVIDIA driver
 
 | Phase | Deliverable | Evidence for completion |
 | --- | --- | --- |
-| 1 · Initialization | Research configuration, provider review, protocol, reproducible environment and Git | Local quality checks and initial commit. Public GitHub publication awaits approval. |
+| 1 · Initialization | Research configuration, provider review, protocol, reproducible environment and Git | Initial commit verified on public GitHub main. |
 | 2 · Ingestion | Audited daily bars, action metadata, private Parquet snapshots and DuckDB queries | Entitlement and symbol coverage verified on small slices first. Repeat ingestion preserves hashes for unchanged data. |
 | 3 · Time series analysis | Returns, drawdowns, volatility, ACF/PACF, ADF/KPSS and benchmark relationships using SciPy and Statsmodels | Training-period findings and test assumptions documented. |
 | 4 · Features | Trailing trend, momentum, volatility, volume and benchmark features | Future perturbations leave earlier features unchanged. Labels align across holidays. |
@@ -27,4 +27,8 @@ Git 2.53.0.windows.1 and the Docker 29.10.1 CLI are available. The NVIDIA driver
 
 Use a single-market batch pipeline first. Daily observations across two stocks provide little justification for distributed compute, a second dataframe engine or a Temporal Fusion Transformer. Add a second market only after resolving cross-exchange data availability, closing times, calendars, currencies and sample selection. ARIMA and ETS belong to a separate project.
 
-After each phase, inspect tests, lint, dependencies, staged changes and potential secrets or market data. Commit the reviewed phase, request approval before pushing and verify the remote hash after an approved push. Next up is the Phase 2 provider and snapshot audit.
+Phase 1 was published to public GitHub main at `c8764a0f9a649cefc8ef66e7823efd072a4ceac1`. Local and remote hashes matched and the working tree was clean immediately after publication. The first hosted run failed at Python setup on Ubuntu 26.04. The local workflow fix selects Ubuntu 24.04 from the upstream Python build manifest.
+
+Phase 2 completed locally. Authenticated samples passed for all three tickers. The audited snapshot contains 2,514 aligned sessions per ticker, and offline replay reproduced its hash. All 25 offline tests, Ruff checks and dependency checks passed. Two benchmark distributions need reconciliation before affected SPY returns can be interpreted. Phase 3 awaits approval. [Dataset audit](ingestion.md)
+
+After each phase, inspect tests, lint, dependencies, staged changes and potential secrets or market data. Commit the reviewed phase, request approval before pushing and verify the remote hash after an approved push.
