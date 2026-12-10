@@ -1,0 +1,24 @@
+# Historical market data
+
+Provider documentation and terms reviewed on 2026-12-10. The comparison concerns personal, local research with daily US equity and ETF history.
+
+| Candidate | Access and suitability | Decision |
+| --- | --- | --- |
+| Alpaca Market Data | Basic lists US stock and ETF history since 2016. Authenticated historical requests can specify consolidated SIP when the end time is at least 15 minutes old. The v2 endpoint offers daily bars, pagination, raw prices and corporate-action adjustments. | First choice. Verify account entitlement and exact coverage in Phase 2. [Plans](https://docs.alpaca.markets/us/docs/about-market-data-api) · [Feed and authentication FAQ](https://docs.alpaca.markets/us/docs/market-data-faq) · [Daily bars](https://docs.alpaca.markets/us/reference/stockbarsingle-1) |
+| Yahoo Finance via yfinance | Convenient daily history and adjustments. The unofficial client points users to Yahoo's terms and describes personal use. The library license does not grant rights over prices or a public data service. | No default automated dependency. Confirm applicable access rights before considering it. [Library notice](https://github.com/ranaroussi/yfinance) · [Yahoo API terms](https://legal.yahoo.com/us/en/yahoo/terms/product-atos/apitnc/index.html) |
+| Alpha Vantage | An API key is required. The daily adjusted endpoint includes OHLCV, adjusted close and split/dividend events. The provider marks this endpoint premium and limits ordinary platform use to personal, non-commercial purposes. | Paid entitlement conflicts with the initial free scope. [Daily adjusted API](https://www.alphavantage.co/documentation/#dailyadj) · [Terms](https://www.alphavantage.co/terms_of_service/) |
+| Tiingo | Token-based EOD API provides raw and adjusted fields and action records. Section 1.6 of the terms requires an enterprise license for testing or comparing ML model performance. | This research explicitly compares models, so the individual plan is unsuitable. [EOD schema](https://www.tiingo.com/documentation/end-of-day) · [Terms](https://www.tiingo.com/tos/) |
+
+### Local use and publication
+
+Alpaca's terms describe personal non-commercial use, advance notice for certain third-party applications, and written consent for publishing or distributing content. Applicable exchange agreements also matter. Keep downloads, data-bearing notebooks, charts and API responses private. For the portfolio, use code and clearly labeled synthetic examples until rights for each proposed public output are established. A local Git remote or a public code repository grants no market-data rights. [Alpaca terms](https://files.alpaca.markets/disclosures/library/TermsAndConditions.pdf) · [Subscriber provisions](https://files.alpaca.markets/disclosures/library/AcctAppMarginAndCustAgmt.pdf)
+
+### First ingestion audit
+
+1. Use an individual account with market-data access and credentials supplied locally through the environment. Start with small historical slices to check authentication, SIP entitlement, bar definitions, each symbol's earliest coverage, and a known split or dividend. Use only market-data endpoints. An access failure must surface explicitly before requesting a larger snapshot.
+2. Request `1Day` bars with explicit `feed=sip` and separate `adjustment=raw` and `adjustment=all` requests. Join exactly by symbol and exchange session. Preserve raw OHLCV, adjusted close, provider timestamp and field definitions. Record listing exchange separately from the consolidated feed. Validate symbol history, exchange and USD metadata, plus the provider's eligibility rules and session coverage for daily aggregates.
+3. Compare expected sessions with actual records, including holidays, shortened sessions and exceptional closures. Distinguish a provider gap from a closure. Check duplicates, finite positive prices, plausible OHLC ordering, and nonnegative volume. Quarantine unexplained anomalies. An absent session invalidates dependent windows until its cause is resolved.
+4. Paginate through completion. Save source, sanitized request parameters, UTC retrieval timestamp, covered sessions, adjustment policy, calendar/package version, row counts and SHA-256 content hashes. Keep immutable originals in ignored storage. Identical inputs and content reuse the snapshot. Corrections produce a new version with a recorded difference.
+5. Audit split and dividend dates against documented action records and changes in adjustment factors. A later snapshot can revise the entire adjusted series. Hold out 2025 from exploratory plots, model selection and manual error inspection. Mechanical ingestion checks may cover the entire snapshot.
+
+All ten years remain a requested interval. Feed access, completeness and the precise publication time of historical daily bars require measurement or provider confirmation.

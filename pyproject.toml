@@ -1,0 +1,23 @@
+[project]
+name = "stock-price-forecasting"
+version = "0.1.0"
+description = "Time Series Analysis and Stock Price Forecasting"
+requires-python = ">=3.13,<3.14"
+dependencies = ["numpy", "pandas", "pyarrow", "duckdb", "exchange-calendars"]
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-config --strict-markers"
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

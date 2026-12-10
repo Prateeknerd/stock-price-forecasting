@@ -1,0 +1,26 @@
+# Proposed research contract. Dates bound session labels and are inclusive.
+[market]
+provider = "alpaca"
+feed = "sip"
+frequency = "1Day"
+stocks = ["AAPL", "MSFT"]
+benchmark = "SPY"
+currency = "USD"
+timezone = "America/New_York"
+calendar = "XNYS"
+start = 2016-01-01
+end = 2025-12-31
+
+[forecast]
+horizons = [1, 5, 20]
+target = "cumulative_log_return"
+adjustment = "all"
+origin = "after_completed_daily_bars_before_next_session"
+
+[evaluation]
+validation_start = 2022-01-01
+test_start = 2025-01-01
+validation_refit = "annually_expanding"
+test_refit = "once_before_first_test_origin"
+primary_metric = "return_mae"
+seed = 42
