@@ -31,6 +31,7 @@ dist/
 /mlruns/
 /mlartifacts/
 /reports/generated/
+/notebooks/01_time_series_analysis.ipynb
 *.parquet
 *.arrow
 *.feather

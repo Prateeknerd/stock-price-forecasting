@@ -1,0 +1,13 @@
+snapshot = "c89c9f263ca40094ad2db583c125720018ffdcd7a8f71f2dfc4f5321ae870eed"
+parquet_sha256 = "50f3cfd3943dd44a8c90e434db56e535b5a1b27e5704326631943c57aff433c5"
+policy = "spy-cash-dividend-back-adjustment-v1"
+us_ex_dates = "https://twelvedata.com/markets/568728/etf/nyse/spy/historical-data/dividends"
+distribution_amounts = "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100IBO2.pdf#page=45"
+
+[[distribution]]
+ex_date = 2016-03-18
+usd = 1.049604
+
+[[distribution]]
+ex_date = 2018-06-15
+usd = 1.245568
