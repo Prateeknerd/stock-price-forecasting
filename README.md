@@ -85,6 +85,14 @@ If uv is already on PATH, use `uv` directly. Dependency changes belong in `pypro
 
 ## Repository guide
 
+Phase 10 adds maturity-aware empirical forecast intervals and SHAP explanations
+for the frozen optimized tree models. The supplementary 2025 interval results
+are post-evaluation and do not provide guaranteed coverage. Methodology,
+limitations, verification and reproduction are documented in
+[forecast uncertainty and explanations](docs/uncertainty-explainability.md).
+Detailed results and figures are generated locally in the ignored
+`reports/generated/phase-10-findings.md`.
+
 | Path | Contents |
 | --- | --- |
 | `configs/research.toml` | Stock universe, scope, session conventions, dates and model evaluation settings |
