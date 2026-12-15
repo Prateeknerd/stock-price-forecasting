@@ -85,6 +85,10 @@ If uv is already on PATH, use `uv` directly. Dependency changes belong in `pypro
 
 ## Repository guide
 
+Phase 12 adds a read-only local FastAPI backend. See the
+[API backend guide](docs/api-backend.md) for startup, endpoints, validation,
+forecast provenance and security limitations.
+
 Phase 11 provides a local incremental data and frozen-model forecasting
 pipeline with immutable snapshots and repeatable runs. Commands, scheduling,
 corporate-action safeguards and limitations are in the
