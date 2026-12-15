@@ -42,6 +42,10 @@ The [boosting methodology](docs/boosting.md) describes XGBoost and LightGBM conf
 
 The [LSTM methodology](docs/lstm.md) describes 30-session sequences, training-only scaling, chronological early stopping, CPU and GPU execution, and model persistence.
 
+## Controlled optimization
+
+The [optimization methodology](docs/optimization.md) documents bounded Optuna studies, purged inner folds, selected boosting configurations, and validation comparisons. Detailed forecasts and experiment artifacts remain private.
+
 ## Planned architecture
 
 ```mermaid
