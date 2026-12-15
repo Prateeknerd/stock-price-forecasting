@@ -1,6 +1,6 @@
 # Time Series Analysis and Stock Price Forecasting
 
-Can forecasting models beat a zero-return prediction on unseen daily stock returns? This project will measure the answer separately for two US stocks and three horizons. The local pipeline now ingests and validates historical data. Forecasts and performance estimates start in later phases.
+Can forecasting models beat a zero-return prediction on unseen daily stock returns? This project measures the answer separately for two US stocks and three horizons. The local pipeline ingests historical data and evaluates baseline forecasts on chronological validation folds.
 
 ## Research design
 
@@ -29,6 +29,10 @@ The full snapshot contains 7,542 paired raw and adjusted daily bars with complet
 ## Training features
 
 Run `uv run --locked python -m src.features.pipeline` to generate private training-only predictors and separate multi-horizon targets. The [feature dictionary and protocol](docs/features.md) explains indicators, correction policy, warm-up, validation boundaries and DuckDB inspection.
+
+## Baseline validation
+
+The [baseline methodology](docs/baselines.md) documents reproducible annual 2022–2024 validation of zero-return, historical-mean and Ridge forecasts, including local MLflow tracking. The resulting forecasts and findings report remain private.
 
 ## Planned architecture
 
