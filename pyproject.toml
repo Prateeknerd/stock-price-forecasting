@@ -16,6 +16,7 @@ dependencies = [
     "mlflow>=3.18.1",
     "xgboost>=3.4.1",
     "lightgbm>=4.7.0",
+    "torch==2.9.1",
 ]
 
 [dependency-groups]
@@ -32,6 +33,22 @@ dev = [
 
 [tool.uv]
 package = false
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cu128", marker = "sys_platform == 'win32'" },
+    { index = "pytorch-cpu", marker = "sys_platform != 'win32'" },
+]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

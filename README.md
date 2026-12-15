@@ -38,6 +38,10 @@ The [baseline methodology](docs/baselines.md) documents reproducible annual 2022
 
 The [boosting methodology](docs/boosting.md) describes XGBoost and LightGBM configurations, purged inner selection, persistence, and comparison against the baseline folds. Validation forecasts and the detailed report remain private.
 
+## Sequential forecasting
+
+The [LSTM methodology](docs/lstm.md) describes 30-session sequences, training-only scaling, chronological early stopping, CPU and GPU execution, and model persistence.
+
 ## Planned architecture
 
 ```mermaid
