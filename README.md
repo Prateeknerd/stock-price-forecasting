@@ -46,6 +46,10 @@ The [LSTM methodology](docs/lstm.md) describes 30-session sequences, training-on
 
 The [optimization methodology](docs/optimization.md) documents bounded Optuna studies, purged inner folds, selected boosting configurations, and validation comparisons. Detailed forecasts and experiment artifacts remain private.
 
+## Frozen final evaluation
+
+The [final evaluation guide](docs/final-evaluation.md) explains the one-fit 2025 holdout, frozen model manifest, historical forecast backtest, paired block bootstrap, and private results.
+
 ## Planned architecture
 
 ```mermaid
