@@ -14,6 +14,8 @@ dependencies = [
     "matplotlib>=3.11.2",
     "scikit-learn>=1.10.0",
     "mlflow>=3.18.1",
+    "xgboost>=3.4.1",
+    "lightgbm>=4.7.0",
 ]
 
 [dependency-groups]

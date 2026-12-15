@@ -34,6 +34,10 @@ Run `uv run --locked python -m src.features.pipeline` to generate private traini
 
 The [baseline methodology](docs/baselines.md) documents reproducible annual 2022–2024 validation of zero-return, historical-mean and Ridge forecasts, including local MLflow tracking. The resulting forecasts and findings report remain private.
 
+## Gradient boosting
+
+The [boosting methodology](docs/boosting.md) describes XGBoost and LightGBM configurations, purged inner selection, persistence, and comparison against the baseline folds. Validation forecasts and the detailed report remain private.
+
 ## Planned architecture
 
 ```mermaid
