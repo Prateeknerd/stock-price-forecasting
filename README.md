@@ -26,6 +26,10 @@ uv run --locked --env-file .env.local python -m marketdata.ingest
 
 The full snapshot contains 7,542 paired raw and adjusted daily bars with complete calendar coverage. The audit flags two SPY dividend discrepancies that affect benchmark-return interpretation. Read the [dataset audit and reproduction guide](docs/ingestion.md) before using SPY adjusted returns.
 
+## Training features
+
+Run `uv run --locked python -m src.features.pipeline` to generate private training-only predictors and separate multi-horizon targets. The [feature dictionary and protocol](docs/features.md) explains indicators, correction policy, warm-up, validation boundaries and DuckDB inspection.
+
 ## Planned architecture
 
 ```mermaid
