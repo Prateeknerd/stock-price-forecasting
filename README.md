@@ -85,6 +85,11 @@ If uv is already on PATH, use `uv` directly. Dependency changes belong in `pypro
 
 ## Repository guide
 
+Phase 11 provides a local incremental data and frozen-model forecasting
+pipeline with immutable snapshots and repeatable runs. Commands, scheduling,
+corporate-action safeguards and limitations are in the
+[pipeline operations guide](docs/pipeline-operations.md).
+
 Phase 10 adds maturity-aware empirical forecast intervals and SHAP explanations
 for the frozen optimized tree models. The supplementary 2025 interval results
 are post-evaluation and do not provide guaranteed coverage. Methodology,
