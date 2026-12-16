@@ -72,9 +72,9 @@ Pandas and NumPy handle time-indexed transforms; Parquet and DuckDB provide loca
 
 ## Local and container use
 
-The [dashboard guide](docs/dashboard.md) explains local API and Streamlit startup. The [container guide](docs/container-deployment.md) describes the two-service Compose setup and its read-only private artifact mounts. Docker and Compose are needed for that route. Private provider data, model weights, calibration outputs and reports are not distributed in Git; without them the API starts but reports that models are not ready. The corrected image was verified locally with private artifacts; its source fix awaits publication and hosted CI verification.
+The [dashboard guide](docs/dashboard.md) explains local API and Streamlit startup. The [container guide](docs/container-deployment.md) describes the two-service Compose setup and its read-only private artifact mounts. Docker and Compose are needed for that route. Private provider data, model weights, calibration outputs and reports are not distributed in Git; without them the API starts but reports that models are not ready. The corrected image was verified locally with private artifacts.
 
-The workflow in `.github/workflows/checks.yml` defines lint, formatting, both lockfiles, dependency checks, offline synthetic tests, Compose validation, image builds and artifact-independent container smoke checks. It does not publish images or deploy the application. The published workflow passed; the additional image-prerequisite check awaits its own hosted run.
+The workflow in `.github/workflows/checks.yml` defines lint, formatting, both lockfiles, dependency checks, offline synthetic tests, Compose validation, image builds and artifact-independent container smoke checks. It checks image prerequisites and does not publish images or deploy the application.
 
 ## Local checks
 
