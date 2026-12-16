@@ -34,7 +34,7 @@ The data are historical rather than live. Retrospective adjustment and provider 
 
 Read-only API responses are cached for up to 45 seconds; the sidebar discloses this. A loaded forecast stays in the current session when changing the interval selector and can be refreshed with **Load forecast**. Historical ranges are capped at 1,500 market rows; narrow long ranges to see later sessions. The backtest page requests only one page at a time.
 
-The dashboard was visually inspected locally, including navigation, charts, forecast intervals and the API-unavailable message. Screenshots can contain provider-derived prices and forecasts: capture them locally for internal review only, and do not commit or publish them without confirming redistribution rights. No restricted screenshot is included in this repository.
+The dashboard was visually inspected locally, including navigation, charts, forecast intervals and the API-unavailable message. Screenshots can contain provider-derived prices and forecasts: capture them locally for internal review only under the ignored `reports/generated/` directory, and do not commit or publish them without confirming redistribution rights. No restricted screenshot is included in this repository.
 
 If the API is unavailable, start it first and confirm `http://127.0.0.1:8000/health`. A missing or altered private snapshot, model, calibration or Phase 9 Git object can make readiness unavailable. Forecast origins and explanations are shown only when verified artifacts exist; empty selections are not zero forecasts. The dashboard does not create a newer snapshot or infer new data availability. See the [API guide](api-backend.md) and [pipeline guide](pipeline-operations.md) for artifact prerequisites and recovery.
 

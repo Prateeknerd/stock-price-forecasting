@@ -1,16 +1,18 @@
 # Time Series Analysis and Stock Price Forecasting
 
-Can forecasting models beat a zero-return prediction on unseen daily stock returns? This project measures the answer separately for two US stocks and three horizons. The local pipeline ingests historical data and evaluates baseline forecasts on chronological validation folds.
+Can forecasting models beat a zero-return prediction on unseen daily stock returns? This project studies AAPL and MSFT over 1, 5 and 20 trading sessions, using SPY as a benchmark. It combines private Alpaca SIP data, reproducible research artifacts, a read-only FastAPI backend and a local Streamlit dashboard. The results describe a limited historical sample; they do not establish reliable future stock-price prediction.
+
+The frozen 2025 test equal-weights the six stock–horizon comparisons. Historical Mean achieved **+1.28%** relative MAE improvement over zero return and optimized LightGBM achieved **+0.18%**. These small observed improvements were not statistically established. Nominal 90% optimized LightGBM intervals covered approximately **85%** of outcomes in a supplementary 2025 analysis. Prices are retrospectively adjusted, and their historical point-in-time availability is not fully verified.
 
 ## Research design
 
-| Decision | Initial choice |
+| Decision | Research protocol |
 | --- | --- |
 | Market | AAPL and MSFT in USD. SPY supplies a market reference. |
 | History | Daily US exchange sessions in 2016–2025. Verified 2,514 records per symbol. |
 | Forecast | Direct cumulative adjusted log return over 1, 5, or 20 sessions, issued after the origin session's bars are available. |
-| First research milestone | Compare zero return, historical mean return and Ridge on identical origins, per stock and horizon. |
-| Main comparison | Absolute error in return units. Expanding annual validation folds in 2022–2024 and a sealed 2025 test. |
+| Models | Zero return, historical mean, Ridge, XGBoost, LightGBM, optimized XGBoost and LightGBM, and LSTM. |
+| Main comparison | Absolute error in return units. Expanding annual validation folds in 2022–2024 and a frozen 2025 test. |
 | Provider | Alpaca historical SIP bars. Local private storage with versioned snapshot manifests. |
 
 The two stocks share sector exposure and were selected retrospectively. SPY tracks the S&P 500 and has its own fees and distributions. Evidence from these assets will support conclusions about this sample.
@@ -24,11 +26,11 @@ uv run --locked --env-file .env.local python -m marketdata.sample
 uv run --locked --env-file .env.local python -m marketdata.ingest
 ```
 
-The full snapshot contains 7,542 paired raw and adjusted daily bars with complete calendar coverage. The audit flags two SPY dividend discrepancies that affect benchmark-return interpretation. Read the [dataset audit and reproduction guide](docs/ingestion.md) before using SPY adjusted returns.
+The full snapshot contains 7,542 paired raw and adjusted daily bars with complete calendar coverage. Provider rights restrict redistribution; the data is not included in Git. The audit flags two SPY dividend discrepancies that affect benchmark-return interpretation. Read the [dataset audit and reproduction guide](docs/ingestion.md) before using SPY adjusted returns.
 
 ## Training features
 
-Run `uv run --locked python -m src.features.pipeline` to generate private training-only predictors and separate multi-horizon targets. The [feature dictionary and protocol](docs/features.md) explains indicators, correction policy, warm-up, validation boundaries and DuckDB inspection.
+The pipeline generates 39 features, including historical returns, moving averages, RSI, MACD, volatility, volume, SPY-relative and calendar features; the fitted tabular models use 34. Features use observations through the forecast origin and targets are stored separately. Run `uv run --locked python -m src.features.pipeline` to generate private training-only datasets. The [feature dictionary and protocol](docs/features.md) explains indicators, correction policy, warm-up, validation boundaries and DuckDB inspection.
 
 ## Baseline validation
 
@@ -50,7 +52,7 @@ The [optimization methodology](docs/optimization.md) documents bounded Optuna st
 
 The [final evaluation guide](docs/final-evaluation.md) explains the one-fit 2025 holdout, frozen model manifest, historical forecast backtest, paired block bootstrap, and private results.
 
-## Planned architecture
+## Architecture
 
 ```mermaid
 flowchart LR
@@ -59,14 +61,22 @@ flowchart LR
     C --> D[DuckDB audit and exploratory analysis]
     C --> E[Features and forward labels by ticker]
     E --> F[Purged walk-forward evaluation]
-    F --> G[Versioned models and forecast records]
-    G --> H[FastAPI inference]
-    H --> I[Streamlit analytics]
+    F --> G[Frozen models and calibration]
+    G --> H[Read-only FastAPI]
+    C --> H
+    H --> I[Streamlit dashboard]
+    J[Incremental pipeline] --> C
 ```
 
-One machine can hold this daily dataset in memory. Pandas and NumPy handle time-indexed transforms. PyArrow preserves types in Parquet and DuckDB can query the same files directly. Each training stage will consume an explicit snapshot. The API will load artifacts trained offline. The [research protocol](docs/research-protocol.md) defines forecast timing, target units, model comparisons and the holdout.
+Pandas and NumPy handle time-indexed transforms; Parquet and DuckDB provide local analytical storage. The [research protocol](docs/research-protocol.md) defines timing, targets and the holdout. The historical backtest contains stored validation and test forecasts, not trading returns. The [uncertainty and explainability guide](docs/uncertainty-explainability.md) describes maturity-aware intervals and retrospective SHAP explanations.
 
-## Reproduce Phase 1
+## Local and container use
+
+The [dashboard guide](docs/dashboard.md) explains local API and Streamlit startup. The [container guide](docs/container-deployment.md) describes the two-service Compose setup and its read-only private artifact mounts. Docker and Compose are needed for that route. Private provider data, model weights, calibration outputs and reports are not distributed in Git; without them the API starts but reports that models are not ready. The container images and runtime require verification on a working Docker engine.
+
+The workflow in `.github/workflows/checks.yml` defines lint, formatting, both lockfiles, dependency checks, offline synthetic tests, Compose validation, image builds and artifact-independent container smoke checks. It does not publish images or deploy the application. The revised workflow's hosted result is only known after it runs on GitHub.
+
+## Local checks
 
 The tested Windows environment uses CPython 3.13.2 and uv 0.13.13. From the repository root, the following PowerShell commands install uv into an isolated tooling environment and use the committed lockfile for project dependencies.
 
@@ -81,7 +91,7 @@ $uv = (Resolve-Path .\.venv-tools\Scripts\uv.exe).Path
 & $uv pip check --python .\.venv\Scripts\python.exe
 ```
 
-If uv is already on PATH, use `uv` directly. Dependency changes belong in `pyproject.toml` and the corresponding `uv.lock` update in the same commit. The tests run offline after installation. The storage test writes two synthetic integer identifiers to a temporary Parquet file.
+The dashboard uses a separate `dashboard/uv.lock` to preserve the frozen research environment. Tests use synthetic fixtures and require no credentials. Private artifacts and provider rights are needed for real-data integration; see the [reproduction guide](docs/container-deployment.md#reproducing-private-artifacts).
 
 ## Repository guide
 

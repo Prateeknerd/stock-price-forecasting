@@ -1,6 +1,7 @@
 """Small loopback-only client for the read-only forecast API."""
 
 import json
+import os
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -20,16 +21,19 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 class APIClient:
     def __init__(self, base_url="http://127.0.0.1:8000", timeout=15):
         parsed = urllib.parse.urlsplit(base_url)
+        allowed_hosts = {"127.0.0.1", "localhost", "::1"}
+        if os.environ.get("FORECAST_CONTAINER_NETWORK") == "1":
+            allowed_hosts.add("api")
         if (
             parsed.scheme != "http"
-            or parsed.hostname not in {"127.0.0.1", "localhost", "::1"}
+            or parsed.hostname not in allowed_hosts
             or parsed.username
             or parsed.password
             or parsed.path not in ("", "/")
             or parsed.query
             or parsed.fragment
         ):
-            raise ValueError("API URL must be a local HTTP origin")
+            raise ValueError("API URL must be an approved local HTTP origin")
         self.base = base_url.rstrip("/")
         self.timeout = timeout
 
