@@ -2,7 +2,7 @@
 
 The Compose definition builds two local services: a CPU FastAPI backend and a Streamlit dashboard. The dashboard calls `http://api:8000` over the Compose network; host ports bind to `127.0.0.1` by default. Both containers use non-root UID 10001, read-only root filesystems and temporary `/tmp` storage. The backend mounts private `data/` and Git metadata read-only. There is no database server, registry push, cloud deployment, automatic model training or artifact download.
 
-**Verification status:** the Compose configuration passed local static validation. Docker Desktop was installed on the development machine but its Linux engine failed to start; no local image build, container startup, image-size, container-memory or container-latency measurements were possible. The CI workflow is configured to build and smoke-test the artifact-independent containers, but its hosted result is not available until the Phase 14 commit is pushed and the workflow completes. Run the runtime checks below on a working engine before relying on the containers.
+**Verification status:** the Compose configuration passed local static validation. Docker Desktop initially failed to start because its Docker VMM configuration listed two nonexistent shared directories. With the owner's approval those two entries were removed, and the Linux engine subsequently started. The published Phase 14 workflow failed before starting any jobs because a job-level variable used an unavailable GitHub Actions context; the local workflow correction awaits publication and hosted verification. Image builds, container startup, image-size, container-memory and container-latency measurements remain unverified. Run the runtime checks below after CI passes.
 
 ## Prerequisites and startup
 

@@ -25,6 +25,15 @@ def test_compose_keeps_artifacts_read_only_and_ports_local():
     assert "volumes" not in dashboard
 
 
+def test_ci_cache_path_uses_context_available_at_job_scope():
+    workflow = yaml.load(Path(".github/workflows/checks.yml").read_text(), Loader=yaml.BaseLoader)
+    job = workflow["jobs"]["test"]
+    cache_dir = job["env"]["UV_CACHE_DIR"]
+    assert "${{ runner." not in cache_dir
+    cache = next(step for step in job["steps"] if step.get("uses", "").startswith("actions/cache@"))
+    assert cache["with"]["path"] == cache_dir
+
+
 def test_container_hostname_is_explicit_and_local_by_default(monkeypatch):
     monkeypatch.delenv("FORECAST_CONTAINER_NETWORK", raising=False)
     with pytest.raises(ValueError):
