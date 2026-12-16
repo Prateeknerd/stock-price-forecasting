@@ -242,6 +242,8 @@ class Store:
             "period",
             "return_mae",
             "return_rmse",
+            "price_mae",
+            "price_rmse",
             "directional_accuracy",
             "relative_mae_improvement",
             "n",
@@ -320,6 +322,74 @@ class Store:
             "prediction": float(row.prediction.iloc[0]),
             "contributions": plain(values[["feature", "feature_value", "shap_value"]]),
             "metadata": "Tree-path SHAP; retrospective in-sample final model, not causal.",
+        }
+
+    def explanation_origins(self, ticker, family, horizon):
+        self.verified()
+        if family not in {"optimized_xgboost", "optimized_lightgbm"}:
+            raise Unavailable("No explanation for this model")
+        obs = pd.read_parquet(self.root / "data/explainability/observations.parquet")
+        selected = obs[(obs.ticker == ticker) & (obs.model == family) & (obs.horizon == horizon)]
+        return {"origins": sorted(selected.trading_date.dt.strftime("%Y-%m-%d").unique().tolist())}
+
+    def forecast_origins(self, ticker, family, horizon):
+        manifest, spec = self.verified()
+        val = self.validation(spec)
+        test = pd.read_parquet(self.root / "data/final/test_forecasts.parquet")
+        items = []
+        for label, frame in (("historical_validation", val), ("frozen_2025_historical", test)):
+            selection = frame[
+                (frame.ticker == ticker) & (frame.model == family) & (frame.horizon == horizon)
+            ]
+            items.extend(
+                {"origin": str(day.date()), "kind": label} for day in selection.trading_date
+            )
+        seen = {item["origin"] for item in items}
+        for meta, frame, _ in self.pipeline_runs(manifest, spec):
+            match = frame[
+                (frame.ticker == ticker) & (frame.model == family) & (frame.horizon == horizon)
+            ]
+            if not match.empty and meta["origin"] not in seen:
+                kind = (
+                    "pipeline_incremental_snapshot"
+                    if meta["mode"] == "live" and meta["origin"] > "2025-12-31"
+                    else "pipeline_offline_replay"
+                )
+                items.append({"origin": meta["origin"], "kind": kind})
+                seen.add(meta["origin"])
+        return {"origins": sorted(items, key=lambda item: item["origin"], reverse=True)}
+
+    def status(self):
+        manifest, spec = self.verified()
+        path, identity = self.snapshot(manifest)
+        with duckdb.connect() as db:
+            coverage = db.execute(
+                "SELECT ticker, min(trading_date) AS start_date, "
+                "max(trading_date) AS end_date, count(*) AS sessions "
+                "FROM read_parquet(?) GROUP BY ticker ORDER BY ticker",
+                [str(path)],
+            ).df()
+        runs = self.pipeline_runs(manifest, spec)
+        latest = None
+        if runs:
+            meta, frame, _ = runs[0]
+            latest = {
+                "run_id": meta["run_id"],
+                "origin": meta["origin"],
+                "mode": meta["mode"],
+                "status": meta["status"],
+                "completed_utc": meta["completed_utc"],
+                "snapshot": meta["snapshot"],
+                "forecast_rows": len(frame),
+            }
+        return {
+            "snapshot": identity,
+            "snapshot_sha256": manifest["snapshot_sha256"],
+            "coverage": plain(coverage),
+            "models_verified": len(manifest["artifacts_sha256"]),
+            "validation": "snapshot and frozen artifacts verified",
+            "latest_pipeline_run": latest,
+            "freshness": "historical snapshot; publication times unverified",
         }
 
     def pipeline_runs(self, manifest, spec):

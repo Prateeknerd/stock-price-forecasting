@@ -85,6 +85,10 @@ If uv is already on PATH, use `uv` directly. Dependency changes belong in `pypro
 
 ## Repository guide
 
+Phase 13 adds a local Streamlit dashboard for market history, forecasts,
+model comparisons, backtests, SHAP explanations and data status. Setup and
+interpretation are in the [dashboard guide](docs/dashboard.md).
+
 Phase 12 adds a read-only local FastAPI backend. See the
 [API backend guide](docs/api-backend.md) for startup, endpoints, validation,
 forecast provenance and security limitations.

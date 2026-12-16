@@ -16,10 +16,13 @@ Open `http://127.0.0.1:8000/docs` for Swagger UI and `http://127.0.0.1:8000/open
 | --- | --- |
 | `GET /health` | Server status and separate verified-model readiness. |
 | `GET /stocks` | Supported AAPL and MSFT stocks and SPY benchmark. |
-| `GET /market/history` | `ticker`, `start`, `end`, `limit`, `offset`; raw and all-adjusted OHLCV from the frozen snapshot with source and freshness metadata. |
+| `GET /market/history` | `ticker` (AAPL, MSFT or SPY), `start`, `end`, `limit`, `offset`; raw and all-adjusted OHLCV from the frozen snapshot with source and freshness metadata. |
 | `GET /market/indicators` | Same range and pagination; frozen feature definitions for relative SMA and EMA, RSI, relative MACD, volatility and Bollinger width. Warm-up values may be null. |
 | `GET /models` | Eight model identifiers, supported cells, frozen artifact hashes and historical-mean default. |
-| `GET /models/compare` | Per-stock and horizon validation and frozen 2025 test metrics, including MAE, RMSE, directional accuracy and relative MAE improvement against zero return. |
+| `GET /models/compare` | Per-stock and horizon validation and frozen 2025 test return and price MAE/RMSE, directional accuracy and relative MAE improvement against zero return. |
+| `GET /metadata/status` | Verified snapshot coverage, model count and latest verified pipeline run, when present. |
+| `GET /forecast/origins` | Available origins and provenance for a supported ticker, model and horizon. |
+| `GET /explainability/origins` | Available precomputed SHAP origins for a supported ticker, optimized tree and horizon. |
 | `POST /forecast` | JSON body with `ticker`, `horizon`, optional `model` and optional `origin`; point forecast and three frozen calibrated intervals. |
 | `GET /backtest/results` | `ticker`, `model`, `horizon`, `start`, `end`, `limit`, `offset`; stored validation and frozen test actual/predicted values and errors. |
 | `GET /explainability` | `ticker`, optimized tree `model`, `horizon`, `origin`; available precomputed SHAP base output and contributions. |

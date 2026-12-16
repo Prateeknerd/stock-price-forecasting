@@ -6,6 +6,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 Ticker = Literal["AAPL", "MSFT"]
+MarketTicker = Literal["AAPL", "MSFT", "SPY"]
 Model = Literal[
     "zero",
     "mean",

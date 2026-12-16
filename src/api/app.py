@@ -11,7 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from marketdata.sample import ROOT
-from src.api.schemas import ForecastRequest, ForecastResponse, Model, Ticker
+from src.api.schemas import ForecastRequest, ForecastResponse, MarketTicker, Model, Ticker
 from src.api.service import Store, Unavailable
 
 LOG = logging.getLogger(__name__)
@@ -145,7 +145,7 @@ def create_app(root: Path = ROOT, *, store=None, cors_origins=None):
 
     @api.get("/market/history")
     def history(
-        ticker: Ticker,
+        ticker: MarketTicker,
         start: date,
         end: date,
         limit: int = Query(100, ge=1, le=500),
@@ -172,6 +172,22 @@ def create_app(root: Path = ROOT, *, store=None, cors_origins=None):
     @api.get("/models/compare")
     def compare() -> dict:
         return api.state.store.compare()
+
+    @api.get("/metadata/status")
+    def status() -> dict:
+        return api.state.store.status()
+
+    @api.get("/forecast/origins")
+    def forecast_origins(ticker: Ticker, model: Model, horizon: int) -> dict:
+        if horizon not in (1, 5, 20):
+            raise HTTPException(422, "Unsupported horizon")
+        return api.state.store.forecast_origins(ticker, model, horizon)
+
+    @api.get("/explainability/origins")
+    def explanation_origins(ticker: Ticker, model: Model, horizon: int) -> dict:
+        if horizon not in (1, 5, 20):
+            raise HTTPException(422, "Unsupported horizon")
+        return api.state.store.explanation_origins(ticker, model, horizon)
 
     @api.post("/forecast", response_model=ForecastResponse)
     def forecast(request: ForecastRequest) -> dict:
