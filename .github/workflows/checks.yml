@@ -40,6 +40,7 @@ jobs:
         run: |
           mkdir -p data
           docker compose up -d --wait --wait-timeout 180
+          docker compose exec -T api python -m deployment.check_image
           python -c "import json,urllib.request; h=json.load(urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=10)); assert h['status']=='ok' and h['model_readiness']=='unavailable'"
           python -c "import urllib.request; assert urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health',timeout=10).status==200"
           docker compose stop api

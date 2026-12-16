@@ -11,6 +11,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends git libgomp1 \
 COPY pyproject.toml uv.lock .python-version ./
 RUN uv sync --locked --no-dev --no-install-project && uv cache clean
 COPY configs/ configs/
+COPY docs/research-protocol.md docs/research-protocol.md
 COPY marketdata/ marketdata/
 COPY research/ research/
 COPY src/ src/

@@ -72,9 +72,9 @@ Pandas and NumPy handle time-indexed transforms; Parquet and DuckDB provide loca
 
 ## Local and container use
 
-The [dashboard guide](docs/dashboard.md) explains local API and Streamlit startup. The [container guide](docs/container-deployment.md) describes the two-service Compose setup and its read-only private artifact mounts. Docker and Compose are needed for that route. Private provider data, model weights, calibration outputs and reports are not distributed in Git; without them the API starts but reports that models are not ready. The container images and runtime require verification on a working Docker engine.
+The [dashboard guide](docs/dashboard.md) explains local API and Streamlit startup. The [container guide](docs/container-deployment.md) describes the two-service Compose setup and its read-only private artifact mounts. Docker and Compose are needed for that route. Private provider data, model weights, calibration outputs and reports are not distributed in Git; without them the API starts but reports that models are not ready. The corrected image was verified locally with private artifacts; its source fix awaits publication and hosted CI verification.
 
-The workflow in `.github/workflows/checks.yml` defines lint, formatting, both lockfiles, dependency checks, offline synthetic tests, Compose validation, image builds and artifact-independent container smoke checks. It does not publish images or deploy the application. The revised workflow's hosted result is only known after it runs on GitHub.
+The workflow in `.github/workflows/checks.yml` defines lint, formatting, both lockfiles, dependency checks, offline synthetic tests, Compose validation, image builds and artifact-independent container smoke checks. It does not publish images or deploy the application. The published workflow passed; the additional image-prerequisite check awaits its own hosted run.
 
 ## Local checks
 
@@ -127,4 +127,4 @@ Detailed results and figures are generated locally in the ignored
 | `pyproject.toml`, `uv.lock`, `.python-version` | Dependency declaration, resolved versions and interpreter pin |
 | `.github/workflows/checks.yml` | Offline checks on pushes and pull requests |
 
-Local checks are recorded in the [roadmap](docs/roadmap.md). The first hosted CI run stopped during interpreter setup on Ubuntu 26.04. The updated workflow uses Ubuntu 24.04, which provides the pinned interpreter. Hosted verification of this change awaits publication. Training, API, Docker and dashboard usage will be documented when those components run. Project results, charts, screenshots and artifacts require a review of applicable data rights before external publication.
+Local research checks are recorded in the [roadmap](docs/roadmap.md). Project results, charts, screenshots and artifacts require a review of applicable data rights before external publication.

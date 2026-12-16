@@ -4,6 +4,8 @@
 !.python-version
 !configs/
 !configs/**
+!docs/
+!docs/research-protocol.md
 !marketdata/
 !marketdata/**
 !research/

@@ -8,7 +8,7 @@ import pytest
 import yaml
 
 from dashboard.api_client import APIClient
-from deployment import verify_cpu
+from deployment import check_image, verify_cpu
 
 
 def test_compose_keeps_artifacts_read_only_and_ports_local():
@@ -32,6 +32,23 @@ def test_ci_cache_path_uses_context_available_at_job_scope():
     assert "${{ runner." not in cache_dir
     cache = next(step for step in job["steps"] if step.get("uses", "").startswith("actions/cache@"))
     assert cache["with"]["path"] == cache_dir
+
+
+def test_image_prerequisites_detect_missing_frozen_document(tmp_path):
+    for name in check_image.REQUIRED:
+        if name == "docs/research-protocol.md":
+            continue
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("synthetic")
+    with pytest.raises(ValueError, match="research-protocol"):
+        check_image.check(tmp_path, "2.9.1+cpu")
+    path = tmp_path / "docs/research-protocol.md"
+    path.parent.mkdir(parents=True)
+    path.write_text("synthetic")
+    check_image.check(tmp_path, "2.9.1+cpu")
+    with pytest.raises(ValueError, match="CPU PyTorch"):
+        check_image.check(tmp_path, "2.9.1+cu128")
 
 
 def test_container_hostname_is_explicit_and_local_by_default(monkeypatch):
